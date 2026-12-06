@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buyers — JollyRx Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="buyers">
+
+  <aside class="sidebar">
+    <div class="logo">JOLLY<span>RX</span></div>
+    <div class="tag">Admin · Internal Vault</div>
+    <a href="index.html">Dashboard</a>
+    <a href="plants.html">Plant Vault</a>
+    <div class="nav-group">Buyer portal</div>
+    <a href="requests.html">Buyer Requests <span class="nav-badge" id="navAction" hidden></span></a>
+    <a href="buyers.html" class="active">Buyers <span class="nav-badge" id="navBuyers" hidden></span></a>
+    <a href="messages.html">Messages <span class="nav-badge" id="navMsgs" hidden></span></a>
+    <div class="nav-group">Storefront</div>
+    <a href="rfqs.html">RFQ Inquiries <span class="nav-badge" id="navNew"></span></a>
+    <a href="../storefront/" target="_blank" rel="noopener">View Storefront ↗</a>
+    <a href="#" id="logout">Logout</a>
+    <div class="side-foot"><span class="live-dot" id="liveDot"></span> Live updates<div id="whoami"></div></div>
+  </aside>
+
+  <main class="main">
+    <h1 class="page-title">Buyers</h1>
+    <p class="page-sub">Buyer accounts from the commerce portal. New registrations wait here until you approve them; colleagues invited by an approved company join automatically.</p>
+
+    <div class="panel notice" id="notConfigured" hidden></div>
+
+    <div class="stats" id="buyerStats"></div>
+
+    <div class="toolbar">
+      <input class="search" id="bSearch" type="search" placeholder="Search name, email, company…">
+      <select id="bStatus">
+        <option value="">All statuses</option><option value="pending">Pending</option>
+        <option value="approved">Approved</option><option value="rejected">Rejected</option>
+      </select>
+      <button class="btn btn-ghost" id="refresh">↻ Refresh</button>
+    </div>
+    <p class="result-count" id="resultCount"></p>
+
+    <div class="panel">
+      <table>
+        <thead>
+          <tr><th>Registered</th><th>Name</th><th>Email</th><th>Company</th><th>Role</th><th>Team</th><th>Approval limit</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="buyerRows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/commerce.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

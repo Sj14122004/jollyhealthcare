@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RFQ Inquiries — JollyRx Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="rfqs">
+
+  <aside class="sidebar">
+    <div class="logo">JOLLY<span>RX</span></div>
+    <div class="tag">Admin · Internal Vault</div>
+    <a href="index.html">Dashboard</a>
+    <a href="plants.html">Plant Vault</a>
+    <div class="nav-group">Buyer portal</div>
+    <a href="requests.html">Buyer Requests <span class="nav-badge" id="navAction" hidden></span></a>
+    <a href="buyers.html">Buyers <span class="nav-badge" id="navBuyers" hidden></span></a>
+    <a href="messages.html">Messages <span class="nav-badge" id="navMsgs" hidden></span></a>
+    <div class="nav-group">Storefront</div>
+    <a href="rfqs.html" class="active">RFQ Inquiries <span class="nav-badge" id="navNew"></span></a>
+    <a href="../storefront/" target="_blank" rel="noopener">View Storefront ↗</a>
+    <a href="#" id="logout">Logout</a>
+    <div class="side-foot"><span class="live-dot" id="liveDot"></span> Live updates<div id="whoami"></div></div>
+  </aside>
+
+  <main class="main">
+    <h1 class="page-title">RFQ Inquiries</h1>
+    <p class="page-sub">Buyer quote requests logged against Node IDs. Drag cards between columns to update their status.</p>
+
+    <div class="toolbar">
+      <input class="search" id="fSearch" type="search" placeholder="Search buyer, company, email, node…">
+      <select id="fStatus"><option value="">All statuses</option></select>
+      <select id="fNode"><option value="">All plants</option></select>
+      <label class="inline">From <input type="date" id="fFrom"></label>
+      <label class="inline">To <input type="date" id="fTo"></label>
+      <div class="seg" role="tablist">
+        <button class="seg-btn active" data-view="board">Board</button>
+        <button class="seg-btn" data-view="table">Table</button>
+      </div>
+      <button class="btn btn-primary" id="exportCsv">Export CSV</button>
+    </div>
+    <p class="result-count" id="resultCount"></p>
+
+    <div class="board" id="board"></div>
+
+    <div class="panel" id="tableView" hidden>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th><th>Node ID</th><th>Product</th><th>Buyer</th><th>Company</th>
+            <th>Email</th><th>Target Qty</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="rfqRows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawerClose" aria-label="Close">×</button>
+    <div id="drawerBody"></div>
+  </aside>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/commerce.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

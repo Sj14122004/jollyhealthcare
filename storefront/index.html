@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JollyRx — Verified contract manufacturing</title>
+  <meta name="description" content="Source tablets, capsules, injectables and syrups from verified WHO-GMP and Schedule M plants. Request a quote in minutes.">
+  <link rel="stylesheet" href="css/store.css">
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a href="#" class="logo">JOLLY<span>RX</span></a>
+      <nav>
+        <a href="#how">How it works</a>
+        <a href="#match">Find a match</a>
+        <a href="#catalog" class="btn btn-mint btn-sm">Browse catalog</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">B2B pharmaceutical sourcing</p>
+        <h1>Verified manufacturing capacity, <span>without the cold calls.</span></h1>
+        <p class="lead">Browse certified plants by molecule, dosage form and minimum order. Plant identities stay protected until both sides are ready to talk.</p>
+        <div class="hero-cta">
+          <a href="#match" class="btn btn-mint">Find my best match</a>
+          <a href="#catalog" class="btn btn-outline">View all plants</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div><b id="hPlants">–</b><span>Verified plants</span></div>
+        <div><b id="hForms">–</b><span>Dosage forms</span></div>
+        <div><b id="hMolecules">–</b><span>Molecules</span></div>
+        <div><b>100%</b><span>GMP certified</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="wrap section">
+    <h2 class="section-title">How it works</h2>
+    <div class="steps">
+      <div class="step"><span class="step-n">1</span><h3>Browse anonymised plants</h3><p>Every plant has a masked Node ID. You see capability, certification and MOQ — never a sales pitch.</p></div>
+      <div class="step"><span class="step-n">2</span><h3>Request a quote</h3><p>Tell us your target quantity. Requests below the plant's MOQ are flagged instantly, so nobody wastes time.</p></div>
+      <div class="step"><span class="step-n">3</span><h3>We connect you</h3><p>Our team vets the request and introduces you to the plant with pricing and lead times.</p></div>
+    </div>
+  </section>
+
+  <section id="match" class="section match-wrap">
+    <div class="wrap">
+      <h2 class="section-title">Find your best-fit plant</h2>
+      <p class="section-sub">Tell us what you need. We rank every plant on molecule, dosage form, certification and minimum order.</p>
+      <form id="matchForm" class="match-form">
+        <div><label for="mMolecule">Molecule</label><input id="mMolecule" name="molecule" placeholder="e.g. Paracetamol" list="moleculeList" required></div>
+        <div><label for="mQty">Quantity (units)</label><input id="mQty" name="qty" type="number" min="1" placeholder="e.g. 150000"></div>
+        <div><label for="mForm">Dosage form</label><select id="mForm" name="form"><option value="">Any</option></select></div>
+        <div><label for="mCert">Certification</label><select id="mCert" name="cert"><option value="">Any</option></select></div>
+        <div class="match-btn"><button class="btn btn-mint" type="submit">Find matches</button></div>
+      </form>
+      <datalist id="moleculeList"></datalist>
+      <div id="matchResults" class="match-results" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="catalog" class="wrap section">
+    <div class="catalog-head">
+      <div>
+        <h2 class="section-title">Plant catalog</h2>
+        <p class="section-sub" id="catalogCount">Loading plants…</p>
+      </div>
+      <div class="filters">
+        <input type="search" id="cSearch" placeholder="Search molecule or Node ID">
+        <select id="cCert"><option value="">All certifications</option></select>
+        <select id="cSort">
+          <option value="node">Sort: Node ID</option>
+          <option value="moq-asc">Sort: Lowest MOQ</option>
+          <option value="moq-desc">Sort: Highest MOQ</option>
+        </select>
+      </div>
+    </div>
+    <div class="chips" id="formChips"></div>
+    <div class="grid" id="catalogGrid"></div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div class="logo">JOLLY<span>RX</span></div>
+      <p>Plant identities are protected. Details are shared only after a request is vetted.</p>
+      <p>&copy; 2026 JollyRx</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="rfqModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rfqTitle">
+      <button class="modal-close" data-close aria-label="Close">×</button>
+
+      <div id="rfqFormView">
+        <p class="eyebrow">Request a quote</p>
+        <h2 id="rfqTitle">NODE</h2>
+        <div class="rfq-product" id="rfqProduct"></div>
+        <form id="rfqForm" novalidate>
+          <input type="hidden" name="node">
+          <div class="row2">
+            <div><label for="fBuyer">Your name *</label><input id="fBuyer" name="buyer" maxlength="120" required autocomplete="name"></div>
+            <div><label for="fCompany">Company</label><input id="fCompany" name="company" maxlength="120" autocomplete="organization"></div>
+          </div>
+          <div><label for="fEmail">Work email *</label><input id="fEmail" name="email" type="email" maxlength="200" required autocomplete="email"></div>
+          <div>
+            <label for="fQty">Target quantity (units) *</label>
+            <input id="fQty" name="qty" type="number" min="1" step="1" required>
+            <p class="hint" id="qtyHint"></p>
+          </div>
+          <div><label for="fMessage">Notes for the plant</label><textarea id="fMessage" name="message" rows="3" maxlength="1000" placeholder="Strength, packaging, target price, timeline…"></textarea></div>
+          <div id="rfqCaptcha" class="captcha"></div>
+          <p class="form-error" id="rfqError" role="alert"></p>
+          <button class="btn btn-mint btn-block" type="submit" id="rfqSubmit" disabled>Send request</button>
+          <p class="fine">We never share your details with the plant until you agree.</p>
+        </form>
+      </div>
+
+      <div id="rfqDoneView" class="done" hidden>
+        <div class="done-icon">✓</div>
+        <h2>Request received</h2>
+        <p id="rfqDoneText"></p>
+        <button class="btn btn-mint" data-close>Back to catalog</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+</body>
+</html>

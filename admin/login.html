@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — JollyRx Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login" class="login-page">
+
+  <div class="login-box">
+    <div class="logo">JOLLY<span>RX</span></div>
+    <p class="page-sub">Admin · Internal Vault</p>
+    <form id="loginForm">
+      <div class="field"><label>Email</label><input name="email" type="email" required></div>
+      <div class="field"><label>Password</label><input name="password" type="password" required></div>
+      <div id="captcha" class="captcha"></div>
+      <button type="submit" class="btn btn-mint" id="loginBtn" disabled>Sign In</button>
+      <p id="loginMsg" class="login-msg"></p>
+    </form>
+  </div>
+
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
+</body>
+</html>
