@@ -128,6 +128,26 @@ async function deleteRfq(id) {
   }
 }
 
+const BUYER_STATUS = { Contacted: "Under review", Closed: "Closed" };
+const BUYER_FLOW = CX.FLOWS.rfq;
+
+async function syncBuyerRequest(r, status) {
+  const ref = /\bRef (RFQ-[A-Za-z0-9]+)/.exec(r.message || "");
+  if (!ref || !Commerce.configured()) return;
+  const link = `<a href="requests.html#${encodeURIComponent(ref[1])}">${esc(ref[1])}</a>`;
+  if (status === "Quoted") {
+    toast(`Send the price to the buyer from Buyer Requests: ${link}`, "info", 6000);
+    return;
+  }
+  const target = BUYER_STATUS[status];
+  if (!target) return;
+  const o = (await Commerce.requests()).find((x) => x.id === ref[1]);
+  if (!o || o.status === target) return;
+  if (target !== "Closed" && BUYER_FLOW.indexOf(o.status) > BUYER_FLOW.indexOf(target)) return;
+  await Commerce.updateRequest(o.key, o.id, { status: target, note: "" });
+  toast(`Buyer request ${link} is now <b>${esc(target)}</b>`, "success", 3500);
+}
+
 async function changeStatus(id, status) {
   const r = pipe.rfqs.find((x) => x.id == id);
   if (!r || r.status === status) return;
@@ -137,6 +157,11 @@ async function changeStatus(id, status) {
   try {
     await Loader.silent(() => DB.setRfqStatus(id, status));
     toast(`RFQ #${id} moved to <b>${esc(status)}</b>`, "success", 2500);
+    try {
+      await Loader.silent(() => syncBuyerRequest(r, status));
+    } catch (err) {
+      toast(`Buyer request not updated: ${esc(err.message)}`, "error", 5000);
+    }
     if (pipe.openId == id) await Loader.silent(renderDrawer);
   } catch (err) {
     r.status = before;

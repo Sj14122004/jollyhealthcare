@@ -50,6 +50,7 @@ Code is formatted with Prettier at 100 characters per line (`.prettierrc`).
 | `reveal_plant(node, context)` | Admin-only; returns the real identity and writes to `reveal_log` |
 | `rfqs`, `rfq_events` | RFQs mapped to a Node ID, with a status history and notes |
 | `log_rfq_from_api(...)` | Lets the commerce Worker log RFQs; needs a key whose SHA-256 is in `private.api_keys` |
+| `set_rfq_status_from_api(...)` | Lets the Worker move an RFQ forward when the buyer acts on it (same key) |
 | `match_plants(...)` | Public match-finder over the masked columns |
 
 Migrations are in `supabase/migrations/`.

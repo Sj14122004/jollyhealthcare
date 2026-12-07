@@ -49,6 +49,13 @@ const trackedFetch = async (...args) => {
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { global: { fetch: trackedFetch } });
 
 const RFQ_STATUSES = ["New", "Contacted", "Quoted", "Closed"];
+const RFQ_FROM_REQUEST = {
+  "Under review": "Contacted",
+  Quoted: "Quoted",
+  Closed: "Closed",
+  Rejected: "Closed",
+  Declined: "Closed"
+};
 const RFQ_COLUMNS =
   "id, node, buyer, company, email, qty, message, status, created_at, updated_at, " +
   "plants(molecule, form, cert, moq)";
@@ -97,6 +104,20 @@ const DB = {
   async setRfqStatus(id, status) {
     const { error } = await sb.from("rfqs").update({ status }).eq("id", id);
     if (error) throw error;
+  },
+  async syncRfqFromRequest(ref, requestStatus) {
+    const target = RFQ_FROM_REQUEST[requestStatus];
+    if (!target) return null;
+    const { data, error } = await sb
+      .from("rfqs")
+      .select("id, status")
+      .like("message", `%Ref ${ref}`)
+      .limit(1);
+    if (error) throw error;
+    const r = data[0];
+    if (!r || RFQ_STATUSES.indexOf(r.status) >= RFQ_STATUSES.indexOf(target)) return null;
+    await DB.setRfqStatus(r.id, target);
+    return { id: r.id, status: target };
   },
   async deleteRfq(id) {
     const { data, error } = await sb

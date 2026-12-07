@@ -580,6 +580,19 @@
           const r = await Loader.silent(() => Commerce.updateRequest(o.key, o.id, fields));
           Object.assign(o, r.order);
           toast(esc(r.message), "success");
+          if (o.kind === "rfq")
+            try {
+              const synced = await Loader.silent(() => DB.syncRfqFromRequest(o.id, o.status));
+              if (synced)
+                toast(
+                  `RFQ inquiry <a href="rfqs.html#${synced.id}">#${synced.id}</a> is now
+                    <b>${esc(synced.status)}</b>`,
+                  "success",
+                  3500
+                );
+            } catch (err) {
+              toast(`RFQ inquiry not updated: ${esc(err.message)}`, "error", 5000);
+            }
           renderRequests();
           renderReq();
           setBadge("navAction", state.requests.filter(nextStep).length);
