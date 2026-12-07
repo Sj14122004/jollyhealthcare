@@ -7,6 +7,11 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body data-page="requests">
+    <div id="pageLoader" class="page-loader show">
+      <div class="logo">JOLLY<span>RX</span></div>
+      <div class="loader-ring"></div>
+      <p id="loaderText">Loading…</p>
+    </div>
     <aside class="sidebar">
       <div class="logo">JOLLY<span>RX</span></div>
       <div class="tag">Admin · Internal Vault</div>
@@ -78,6 +83,7 @@
               <th>Status</th>
               <th>Next step</th>
               <th>Updated</th>
+              <th></th>
             </tr>
           </thead>
           <tbody id="reqRows"></tbody>

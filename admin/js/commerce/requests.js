@@ -104,10 +104,12 @@
             class="muted small">${BUYER_TURN.includes(o.status) ? "Buyer's turn" :
               "—"}</span>`}</td>
         <td title="${esc(dayTime(lastAt(o)))}">${esc(ago(lastAt(o)))}</td>
+        <td><button class="btn btn-danger" data-del-req="${esc(o.id)}"
+          title="Delete this request">Delete</button></td>
       </tr>`;
           })
           .join("")
-      : `<tr><td colspan="9"
+      : `<tr><td colspan="10"
         class="empty">${all.length ? "No requests match your filters" :
           "No buyer requests yet"}</td></tr>`;
   }
@@ -116,6 +118,24 @@
     state.requests = await Commerce.requests();
     renderRequests();
     setBadge("navAction", state.requests.filter(nextStep).length);
+  }
+
+  async function deleteReq(id) {
+    const o = state.requests.find((x) => x.id === id);
+    if (!o) return;
+    const who = o.buyer_name || o.createdBy;
+    if (!confirm(`Delete request ${o.id} from ${who}? The buyer will no longer see it.` +
+      " This can't be undone.")) return;
+    try {
+      const r = await Loader.silent(() => Commerce.deleteRequest(o.key, o.id));
+      state.requests = state.requests.filter((x) => x !== o);
+      if (state.open === o.id) closeReq();
+      renderRequests();
+      setBadge("navAction", state.requests.filter(nextStep).length);
+      toast(esc(r.message), "success", 2500);
+    } catch (err) {
+      fail(err);
+    }
   }
 
   function openReq(id) {
@@ -413,6 +433,8 @@
         ${o.company ? `<div class="muted">${esc(o.company)}</div>` : ""}
         <a href="mailto:${esc(o.createdBy)}?subject=${encodeURIComponent("Your JollyRx request " +
           o.id)}">${esc(o.createdBy)}</a>
+        <div><button class="btn btn-danger" id="reqDelete"
+          type="button">Delete request</button></div>
       </div>
       <div class="drawer-section status-line">${sBadge(o.status)} ${step ? `<span class="next">Next:
         ${esc(step)}</span>` : BUYER_TURN.includes(o.status) ? `<span class="muted small">Waiting
@@ -602,6 +624,7 @@
         }
       });
     }
+    $("reqDelete")?.addEventListener("click", () => deleteReq(o.id));
     $("reqReveal")?.addEventListener("click", async () => {
       try {
         state.revealed = await Loader.silent(() => DB.revealPlant(o.node, "rfq"));
@@ -788,6 +811,8 @@
         .catch(fail)
     );
     $("reqRows").addEventListener("click", (e) => {
+      const del = e.target.closest("[data-del-req]");
+      if (del) return deleteReq(del.dataset.delReq);
       const tr = e.target.closest("tr[data-id]");
       if (tr) openReq(tr.dataset.id);
     });

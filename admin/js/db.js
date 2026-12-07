@@ -222,6 +222,8 @@ const Commerce = {
   },
   buyers: () => Commerce.call("/admin/buyers").then((d) => d.buyers),
   setBuyerStatus: (email, status) => Commerce.call("/admin/buyers/status", { email, status }),
+  deleteBuyer: (email) => Commerce.call("/admin/buyers/delete", { email }),
+  deleteRequest: (key, id) => Commerce.call("/admin/requests/delete", { key, id }),
   requests: () => Commerce.call("/admin/requests").then((d) => d.requests),
   updateRequest: (key, id, fields) =>
     Commerce.call("/admin/requests/update", { key, id, ...fields }).then((d) => d),

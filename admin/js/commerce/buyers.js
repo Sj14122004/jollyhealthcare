@@ -79,6 +79,8 @@
           data-set="rejected">Reject</button>` : ""}
         ${b.status === "approved" ? `<button class="btn btn-danger" data-email="${esc(b.email)}"
           data-set="rejected">Revoke</button>` : ""}
+        <button class="btn btn-danger" data-email="${esc(b.email)}" data-del-buyer
+          title="Delete this account – they must register again">Delete</button>
       </td></tr>`
           )
           .join("")
@@ -91,6 +93,24 @@
     renderBuyers();
     setBadge("navBuyers", state.buyers.filter((b) => b.status === "pending").length);
   }
+  async function deleteBuyer(btn) {
+    const email = btn.dataset.email;
+    if (!confirm(`Delete ${email}? Their account is removed and they must register again.` +
+      " If they are the only member of their company, its requests are deleted too." +
+      " This can't be undone.")) return;
+    btn.disabled = true;
+    try {
+      const r = await Loader.silent(() => Commerce.deleteBuyer(email));
+      state.buyers = state.buyers.filter((b) => b.email !== email);
+      renderBuyers();
+      setBadge("navBuyers", state.buyers.filter((b) => b.status === "pending").length);
+      toast(esc(r.message), "success", 4000);
+    } catch (err) {
+      btn.disabled = false;
+      fail(err);
+    }
+  }
+
   async function initBuyers() {
     if (!Commerce.configured()) {
       showNotConfigured();
@@ -102,6 +122,8 @@
     ["bSearch", "bStatus"].forEach((id) => $(id).addEventListener("input", renderBuyers));
     $("refresh").addEventListener("click", () => loadBuyers().catch(fail));
     $("buyerRows").addEventListener("click", async (e) => {
+      const del = e.target.closest("button[data-del-buyer]");
+      if (del) return deleteBuyer(del);
       const btn = e.target.closest("button[data-set]");
       if (!btn) return;
       const { email, set } = btn.dataset;
