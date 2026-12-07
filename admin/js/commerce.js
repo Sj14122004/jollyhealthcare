@@ -477,7 +477,7 @@ const CommerceUI = (() => {
   /* ===== Buyers ===== */
   function renderBuyers() {
     const q = $("bSearch").value.trim().toLowerCase(), st = $("bStatus").value, all = state.buyers;
-    const list = all.filter(b => (!st || b.status === st) && (!q || `${b.name} ${b.email} ${b.company}`.toLowerCase().includes(q)));
+    const list = all.filter(b => (!st || b.status === st) && (!q || `${b.name} ${b.email} ${b.phone || ""} ${b.company}`.toLowerCase().includes(q)));
     const cnt = s => all.filter(b => b.status === s).length;
     $("buyerStats").innerHTML = [["Pending approval", cnt("pending")], ["Approved", cnt("approved")], ["Rejected", cnt("rejected")],
       ["Companies", new Set(all.filter(b => b.status === "approved").map(b => b.companyId || b.email)).size]]
@@ -487,7 +487,7 @@ const CommerceUI = (() => {
     $("buyerRows").innerHTML = list.length ? list.map(b => `<tr class="${b.status === "pending" ? "needs" : ""}">
       <td title="${esc(b.createdAt ? dayTime(b.createdAt) : "")}">${b.createdAt ? esc(ago(b.createdAt)) : "—"}</td>
       <td><b>${esc(b.name)}</b></td>
-      <td><a href="mailto:${esc(b.email)}">${esc(b.email)}</a></td>
+      <td><a href="mailto:${esc(b.email)}">${esc(b.email)}</a>${b.phone ? `<div class="small"><a href="tel:${esc(b.phone.replace(/[^\d+]/g, ""))}">${esc(b.phone)}</a> · <a href="https://wa.me/${esc(b.phone.replace(/\D/g, ""))}" target="_blank" rel="noopener">WhatsApp</a></div>` : `<div class="muted small">No phone</div>`}</td>
       <td>${esc(b.company || "—")}</td>
       <td><span class="badge ${b.role === "owner" ? "blue" : b.role === "approver" ? "mint" : "grey"}">${esc(b.role)}</span></td>
       <td>${b.team}</td>

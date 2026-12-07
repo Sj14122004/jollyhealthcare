@@ -282,3 +282,4 @@ button.link { border: 0; background: none; color: var(--blue-500); cursor: point
 .chat li.admin { margin-left: auto; align-items: flex-end; }
 .chat .bubble { padding: 8px 12px; border-radius: 12px; background: var(--bg); font-size: 14px; white-space: pre-wrap; }
 .chat li.admin .bubble { background: var(--blue-500); color: var(--white); }
+#drawerDelete { margin-top: 10px; }

@@ -369,7 +369,8 @@ function renderRfqs() {
             ${RFQ_STATUSES.map(s => `<option ${s === r.status ? "selected" : ""}>${s}</option>`).join("")}
           </select>
         </td>
-      </tr>`).join("") : `<tr><td colspan="8" class="empty">${total ? "No RFQs match your filters" : "No RFQs yet"}</td></tr>`;
+        <td>${r.status === "Closed" ? `<button class="btn btn-danger" data-del-rfq="${r.id}" title="Delete this closed RFQ">Delete</button>` : ""}</td>
+      </tr>`).join("") : `<tr><td colspan="9" class="empty">${total ? "No RFQs match your filters" : "No RFQs yet"}</td></tr>`;
   }
 }
 
@@ -377,6 +378,20 @@ async function loadRfqs() {
   pipe.rfqs = await DB.rfqs();
   updateNavBadge(pipe.rfqs);
   renderRfqs();
+}
+
+async function deleteRfq(id) {
+  const r = pipe.rfqs.find(x => x.id == id);
+  if (!r || r.status !== "Closed") return;
+  if (!confirm(`Delete RFQ #${r.id} from ${r.buyer} (${r.node})? This can't be undone.`)) return;
+  try {
+    await Loader.silent(() => DB.deleteRfq(r.id));
+    pipe.rfqs = pipe.rfqs.filter(x => x.id != r.id);
+    if (pipe.openId == r.id) closeDrawer();
+    renderRfqs();
+    updateNavBadge(pipe.rfqs);
+    toast(`RFQ #${r.id} deleted`, "success", 2500);
+  } catch (err) { fail(err); }
 }
 
 async function changeStatus(id, status) {
@@ -442,6 +457,7 @@ async function renderDrawer() {
     <div class="drawer-section">
       <label>Status</label>
       <select id="drawerStatus">${RFQ_STATUSES.map(s => `<option ${s === r.status ? "selected" : ""}>${s}</option>`).join("")}</select>
+      ${r.status === "Closed" ? `<button class="btn btn-danger" id="drawerDelete">Delete RFQ</button>` : ""}
     </div>
 
     <div class="drawer-section kv">
@@ -478,6 +494,7 @@ async function renderDrawer() {
     </div>`;
 
   $("drawerStatus").addEventListener("change", e => changeStatus(r.id, e.target.value));
+  $("drawerDelete")?.addEventListener("click", () => deleteRfq(r.id));
   $("drawerReveal")?.addEventListener("click", async () => {
     try { pipe.plant = await Loader.silent(() => DB.revealPlant(r.node, "rfq")); await Loader.silent(renderDrawer); }
     catch (err) { fail(err); }
@@ -572,6 +589,8 @@ async function initRfqs() {
   // Table: open on row click, change status inline
   $("rfqRows").addEventListener("click", e => {
     if (e.target.closest("select")) return;
+    const del = e.target.closest("[data-del-rfq]");
+    if (del) { deleteRfq(del.dataset.delRfq); return; }
     const tr = e.target.closest("tr[data-id]");
     if (tr) openDrawer(tr.dataset.id);
   });

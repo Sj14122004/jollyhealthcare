@@ -82,6 +82,11 @@ const DB = {
     const { error } = await sb.from("rfqs").update({ status }).eq("id", id);
     if (error) throw error;
   },
+  async deleteRfq(id) {
+    const { data, error } = await sb.from("rfqs").delete().eq("id", id).eq("status", "Closed").select("id");
+    if (error) throw error;
+    if (!data.length) throw new Error("Only closed RFQs can be deleted.");
+  },
   async rfqEvents(rfqId) {
     const { data, error } = await sb.from("rfq_events").select("*").eq("rfq_id", rfqId).order("created_at");
     if (error) throw error;
