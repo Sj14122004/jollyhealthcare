@@ -1,72 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Buyer Requests — JollyRx Admin</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body data-page="requests">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buyer Requests — JollyRx Admin</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="requests">
+    <aside class="sidebar">
+      <div class="logo">JOLLY<span>RX</span></div>
+      <div class="tag">Admin · Internal Vault</div>
+      <a href="index.html">Dashboard</a>
+      <a href="plants.html">Plant Vault</a>
+      <div class="nav-group">Buyer portal</div>
+      <a href="requests.html" class="active"
+        >Buyer Requests <span class="nav-badge" id="navAction" hidden></span
+      ></a>
+      <a href="buyers.html">Buyers <span class="nav-badge" id="navBuyers" hidden></span></a>
+      <a href="messages.html">Messages <span class="nav-badge" id="navMsgs" hidden></span></a>
+      <div class="nav-group">Inquiries</div>
+      <a href="rfqs.html">RFQ Inquiries <span class="nav-badge" id="navNew"></span></a>
+      <a href="#" id="logout">Logout</a>
+      <div class="side-foot">
+        <span class="live-dot" id="liveDot"></span> Live updates
+        <div id="whoami"></div>
+      </div>
+    </aside>
 
-  <aside class="sidebar">
-    <div class="logo">JOLLY<span>RX</span></div>
-    <div class="tag">Admin · Internal Vault</div>
-    <a href="index.html">Dashboard</a>
-    <a href="plants.html">Plant Vault</a>
-    <div class="nav-group">Buyer portal</div>
-    <a href="requests.html" class="active">Buyer Requests <span class="nav-badge" id="navAction" hidden></span></a>
-    <a href="buyers.html">Buyers <span class="nav-badge" id="navBuyers" hidden></span></a>
-    <a href="messages.html">Messages <span class="nav-badge" id="navMsgs" hidden></span></a>
-    <div class="nav-group">Inquiries</div>
-    <a href="rfqs.html">RFQ Inquiries <span class="nav-badge" id="navNew"></span></a>
-    <a href="#" id="logout">Logout</a>
-    <div class="side-foot"><span class="live-dot" id="liveDot"></span> Live updates<div id="whoami"></div></div>
-  </aside>
+    <main class="main">
+      <h1 class="page-title">Buyer Requests</h1>
+      <p class="page-sub">
+        RFQs, samples, audits and sourcing requests from the buyer portal. Open one to quote, move
+        production, release documents or reply.
+      </p>
 
-  <main class="main">
-    <h1 class="page-title">Buyer Requests</h1>
-    <p class="page-sub">RFQs, samples, audits and sourcing requests from the buyer portal. Open one to quote, move production, release documents or reply.</p>
+      <div class="panel notice" id="notConfigured" hidden></div>
 
-    <div class="panel notice" id="notConfigured" hidden></div>
+      <div class="stats" id="reqStats"></div>
 
-    <div class="stats" id="reqStats"></div>
+      <div class="toolbar">
+        <input
+          class="search"
+          id="fSearch"
+          type="search"
+          placeholder="Search ID, buyer, company, node, molecule…"
+        />
+        <select id="fKind">
+          <option value="">All types</option>
+          <option value="rfq">RFQs</option>
+          <option value="sample">Samples</option>
+          <option value="audit">Audits</option>
+          <option value="sourcing">Sourcing</option>
+          <option value="complaint">Complaints</option>
+          <option value="forecast">Forecasts</option>
+        </select>
+        <select id="fStatus">
+          <option value="">All statuses</option>
+        </select>
+        <label class="inline check"><input type="checkbox" id="fAction" /> Needs action only</label>
+        <button class="btn btn-ghost" id="refresh" title="Load the latest requests">
+          ↻ Refresh
+        </button>
+        <button class="btn btn-primary" id="exportCsv">Export CSV</button>
+      </div>
+      <p class="result-count" id="resultCount"></p>
 
-    <div class="toolbar">
-      <input class="search" id="fSearch" type="search" placeholder="Search ID, buyer, company, node, molecule…">
-      <select id="fKind">
-        <option value="">All types</option><option value="rfq">RFQs</option><option value="sample">Samples</option>
-        <option value="audit">Audits</option><option value="sourcing">Sourcing</option>
-        <option value="complaint">Complaints</option><option value="forecast">Forecasts</option>
-      </select>
-      <select id="fStatus"><option value="">All statuses</option></select>
-      <label class="inline check"><input type="checkbox" id="fAction"> Needs action only</label>
-      <button class="btn btn-ghost" id="refresh" title="Load the latest requests">↻ Refresh</button>
-      <button class="btn btn-primary" id="exportCsv">Export CSV</button>
-    </div>
-    <p class="result-count" id="resultCount"></p>
+      <div class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Type</th>
+              <th>Buyer</th>
+              <th>Product</th>
+              <th>Qty</th>
+              <th>Quote</th>
+              <th>Status</th>
+              <th>Next step</th>
+              <th>Updated</th>
+            </tr>
+          </thead>
+          <tbody id="reqRows"></tbody>
+        </table>
+      </div>
+    </main>
 
-    <div class="panel">
-      <table>
-        <thead>
-          <tr><th>ID</th><th>Type</th><th>Buyer</th><th>Product</th><th>Qty</th><th>Quote</th><th>Status</th><th>Next step</th><th>Updated</th></tr>
-        </thead>
-        <tbody id="reqRows"></tbody>
-      </table>
-    </div>
-  </main>
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="drawer drawer-wide" id="drawer" aria-hidden="true">
+      <button class="drawer-close" id="drawerClose" aria-label="Close">×</button>
+      <div id="drawerBody"></div>
+    </aside>
 
-  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
-  <aside class="drawer drawer-wide" id="drawer" aria-hidden="true">
-    <button class="drawer-close" id="drawerClose" aria-label="Close">×</button>
-    <div id="drawerBody"></div>
-  </aside>
+    <div class="toasts" id="toasts"></div>
 
-  <div class="toasts" id="toasts"></div>
-
-  <script src="js/vendor/supabase.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/db.js"></script>
-  <script src="js/commerce.js"></script>
-  <script src="js/app.js"></script>
-</body>
+    <script src="js/vendor/supabase.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/core/helpers.js"></script>
+    <script src="js/core/shell.js"></script>
+    <script src="js/commerce/shared.js"></script>
+    <script src="js/commerce/dashboard.js"></script>
+    <script src="js/commerce/requests.js"></script>
+    <script src="js/app.js"></script>
+  </body>
 </html>

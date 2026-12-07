@@ -1,5 +1,3 @@
-// Generates js/config.js from .env (only public keys go to the browser)
-// Run: node scripts/build-config.js
 const fs = require("fs");
 const path = require("path");
 
@@ -11,14 +9,10 @@ for (const line of fs.readFileSync(path.join(root, ".env"), "utf8").split(/\r?\n
 }
 
 const REQUIRED = ["SUPABASE_URL", "SUPABASE_KEY"];
-const PUBLIC = [...REQUIRED, "COMMERCE_API"];          // COMMERCE_API may stay empty until the Worker is deployed
+const PUBLIC = [...REQUIRED, "COMMERCE_API"];
 for (const k of REQUIRED) if (!env[k]) throw new Error(`Missing ${k} in .env`);
 
-const out = "// AUTO-GENERATED from .env by scripts/build-config.js. Do not edit by hand.\n" +
-  PUBLIC.map(k => `const ${k} = ${JSON.stringify(env[k] || "")};`).join("\n") + "\n";
-const targets = [path.join(root, "js", "config.js"), path.join(root, "..", "storefront", "js", "config.js")];
-for (const t of targets) {
-  if (!fs.existsSync(path.dirname(t))) continue;
-  fs.writeFileSync(t, out);
-  console.log(path.relative(path.join(root, ".."), t) + " updated");
-}
+const out = PUBLIC.map((k) => `const ${k} = ${JSON.stringify(env[k] || "")};`).join("\n") + "\n";
+const target = path.join(root, "js", "config.js");
+fs.writeFileSync(target, out);
+console.log(path.relative(path.join(root, ".."), target) + " updated");

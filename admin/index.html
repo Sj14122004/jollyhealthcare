@@ -1,108 +1,152 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard — JollyRx Admin</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body data-page="dashboard">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — JollyRx Admin</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="dashboard">
+    <aside class="sidebar">
+      <div class="logo">JOLLY<span>RX</span></div>
+      <div class="tag">Admin · Internal Vault</div>
+      <a href="index.html" class="active">Dashboard</a>
+      <a href="plants.html">Plant Vault</a>
+      <div class="nav-group">Buyer portal</div>
+      <a href="requests.html"
+        >Buyer Requests <span class="nav-badge" id="navAction" hidden></span
+      ></a>
+      <a href="buyers.html">Buyers <span class="nav-badge" id="navBuyers" hidden></span></a>
+      <a href="messages.html">Messages <span class="nav-badge" id="navMsgs" hidden></span></a>
+      <div class="nav-group">Inquiries</div>
+      <a href="rfqs.html">RFQ Inquiries <span class="nav-badge" id="navNew"></span></a>
+      <a href="#" id="logout">Logout</a>
+      <div class="side-foot">
+        <span class="live-dot" id="liveDot"></span> Live updates
+        <div id="whoami"></div>
+      </div>
+    </aside>
 
-  <aside class="sidebar">
-    <div class="logo">JOLLY<span>RX</span></div>
-    <div class="tag">Admin · Internal Vault</div>
-    <a href="index.html" class="active">Dashboard</a>
-    <a href="plants.html">Plant Vault</a>
-    <div class="nav-group">Buyer portal</div>
-    <a href="requests.html">Buyer Requests <span class="nav-badge" id="navAction" hidden></span></a>
-    <a href="buyers.html">Buyers <span class="nav-badge" id="navBuyers" hidden></span></a>
-    <a href="messages.html">Messages <span class="nav-badge" id="navMsgs" hidden></span></a>
-    <div class="nav-group">Inquiries</div>
-    <a href="rfqs.html">RFQ Inquiries <span class="nav-badge" id="navNew"></span></a>
-    <a href="#" id="logout">Logout</a>
-    <div class="side-foot"><span class="live-dot" id="liveDot"></span> Live updates<div id="whoami"></div></div>
-  </aside>
+    <main class="main">
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-sub">Overview of plants and buyer inquiries</p>
 
-  <main class="main">
-    <h1 class="page-title">Dashboard</h1>
-    <p class="page-sub">Overview of plants and buyer inquiries</p>
+      <section id="commerceDash">
+        <h2 class="section-title">Buyer portal</h2>
+        <div class="panel notice" id="notConfigured" hidden></div>
+        <div class="stats" id="cStats"></div>
+        <div class="chart-grid">
+          <div class="panel">
+            <h2>Buyer requests per week</h2>
+            <p class="panel-sub">RFQs, samples, audits and sourcing · last 8 weeks</p>
+            <div class="chart" id="chartReqWeekly"></div>
+          </div>
+          <div class="panel">
+            <h2>Sourcing demand</h2>
+            <p class="panel-sub">Molecules buyers asked for that are not in the catalogue</p>
+            <div class="chart" id="chartSourcing"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Forecast demand</h2>
+          <p class="panel-sub">
+            Quantities buyers expect to order, next 6 months (forecasts not declined)
+          </p>
+          <div class="chart" id="chartForecast"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Needs your action</h2>
+            <a class="btn btn-ghost" href="requests.html?action=1">Open all</a>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Type</th>
+                <th>Buyer</th>
+                <th>Status</th>
+                <th>Next step</th>
+                <th>Waiting</th>
+              </tr>
+            </thead>
+            <tbody id="actionRows"></tbody>
+          </table>
+        </div>
+      </section>
 
-    <section id="commerceDash">
-      <h2 class="section-title">Buyer portal</h2>
-      <div class="panel notice" id="notConfigured" hidden></div>
-      <div class="stats" id="cStats"></div>
+      <h2 class="section-title">RFQs</h2>
+      <div class="stats">
+        <div class="stat">
+          <div class="label">Total Plants</div>
+          <div class="value" id="statPlants">0</div>
+        </div>
+        <div class="stat">
+          <div class="label">Total RFQs</div>
+          <div class="value" id="statRfqs">0</div>
+        </div>
+        <div class="stat">
+          <div class="label">New RFQs</div>
+          <div class="value" id="statNew">0</div>
+        </div>
+        <div class="stat">
+          <div class="label">Units Requested</div>
+          <div class="value" id="statQty">0</div>
+        </div>
+        <div class="stat">
+          <div class="label">Quote Rate</div>
+          <div class="value" id="statRate">0%</div>
+          <div class="hint">Quoted or closed ÷ all RFQs</div>
+        </div>
+      </div>
+
       <div class="chart-grid">
         <div class="panel">
-          <h2>Buyer requests per week</h2>
-          <p class="panel-sub">RFQs, samples, audits and sourcing · last 8 weeks</p>
-          <div class="chart" id="chartReqWeekly"></div>
+          <h2>RFQs per week</h2>
+          <p class="panel-sub">Last 8 weeks</p>
+          <div class="chart" id="chartWeekly"></div>
         </div>
         <div class="panel">
-          <h2>Sourcing demand</h2>
-          <p class="panel-sub">Molecules buyers asked for that are not in the catalogue</p>
-          <div class="chart" id="chartSourcing"></div>
+          <h2>Units requested by plant</h2>
+          <p class="panel-sub">All time, top plants</p>
+          <div class="chart" id="chartPlants"></div>
         </div>
       </div>
+
       <div class="panel">
-        <h2>Forecast demand</h2>
-        <p class="panel-sub">Quantities buyers expect to order, next 6 months (forecasts not declined)</p>
-        <div class="chart" id="chartForecast"></div>
+        <h2>Pipeline</h2>
+        <div class="pipeline" id="pipeline"></div>
       </div>
+
       <div class="panel">
-        <div class="panel-head"><h2>Needs your action</h2><a class="btn btn-ghost" href="requests.html?action=1">Open all</a></div>
+        <h2>Latest RFQs</h2>
         <table>
-          <thead><tr><th>ID</th><th>Type</th><th>Buyer</th><th>Status</th><th>Next step</th><th>Waiting</th></tr></thead>
-          <tbody id="actionRows"></tbody>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Node ID</th>
+              <th>Buyer</th>
+              <th>Target Qty</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="latestRfqs"></tbody>
         </table>
       </div>
-    </section>
+    </main>
 
-    <h2 class="section-title">RFQs</h2>
-    <div class="stats">
-      <div class="stat"><div class="label">Total Plants</div><div class="value" id="statPlants">0</div></div>
-      <div class="stat"><div class="label">Total RFQs</div><div class="value" id="statRfqs">0</div></div>
-      <div class="stat"><div class="label">New RFQs</div><div class="value" id="statNew">0</div></div>
-      <div class="stat"><div class="label">Units Requested</div><div class="value" id="statQty">0</div></div>
-      <div class="stat"><div class="label">Quote Rate</div><div class="value" id="statRate">0%</div><div class="hint">Quoted or closed ÷ all RFQs</div></div>
-    </div>
+    <div class="toasts" id="toasts"></div>
+    <div class="chart-tip" id="chartTip"></div>
 
-    <div class="chart-grid">
-      <div class="panel">
-        <h2>RFQs per week</h2>
-        <p class="panel-sub">Last 8 weeks</p>
-        <div class="chart" id="chartWeekly"></div>
-      </div>
-      <div class="panel">
-        <h2>Units requested by plant</h2>
-        <p class="panel-sub">All time, top plants</p>
-        <div class="chart" id="chartPlants"></div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h2>Pipeline</h2>
-      <div class="pipeline" id="pipeline"></div>
-    </div>
-
-    <div class="panel">
-      <h2>Latest RFQs</h2>
-      <table>
-        <thead>
-          <tr><th>Date</th><th>Node ID</th><th>Buyer</th><th>Target Qty</th><th>Status</th></tr>
-        </thead>
-        <tbody id="latestRfqs"></tbody>
-      </table>
-    </div>
-  </main>
-
-  <div class="toasts" id="toasts"></div>
-  <div class="chart-tip" id="chartTip"></div>
-
-  <script src="js/vendor/supabase.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/db.js"></script>
-  <script src="js/charts.js"></script>
-  <script src="js/commerce.js"></script>
-  <script src="js/app.js"></script>
-</body>
+    <script src="js/vendor/supabase.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/core/helpers.js"></script>
+    <script src="js/core/shell.js"></script>
+    <script src="js/commerce/shared.js"></script>
+    <script src="js/commerce/dashboard.js"></script>
+    <script src="js/pages/dashboard.js"></script>
+    <script src="js/app.js"></script>
+  </body>
 </html>

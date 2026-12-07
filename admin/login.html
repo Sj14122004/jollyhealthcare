@@ -1,35 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login — JollyRx Admin</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body data-page="login" class="login-page">
-
-  <div class="login-box">
-    <div class="logo">JOLLY<span>RX</span></div>
-    <p class="page-sub">Admin · Internal Vault</p>
-    <form id="loginForm">
-      <div class="field"><label>Email</label><input name="email" type="email" required></div>
-      <div class="field"><label>Password</label><input name="password" type="password" required></div>
-      <div class="field">
-        <label>Captcha</label>
-        <div class="captcha-row">
-          <canvas id="captchaImg" class="captcha-img" width="160" height="48" role="img" aria-label="Captcha code"></canvas>
-          <button type="button" class="btn btn-ghost captcha-refresh" id="captchaRefresh" title="New code" aria-label="New code">&#x21bb;</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — JollyRx Admin</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="login" class="login-page">
+    <div class="login-box">
+      <div class="logo">JOLLY<span>RX</span></div>
+      <p class="page-sub">Admin · Internal Vault</p>
+      <form id="loginForm">
+        <div class="field"><label>Email</label><input name="email" type="email" required /></div>
+        <div class="field">
+          <label>Password</label><input name="password" type="password" required />
         </div>
-        <input name="captcha" placeholder="Type the code above" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
-      </div>
-      <button type="submit" class="btn btn-mint" id="loginBtn">Sign In</button>
-      <p id="loginMsg" class="login-msg"></p>
-    </form>
-  </div>
+        <div class="field">
+          <label>Captcha</label>
+          <div class="captcha-row">
+            <canvas
+              id="captchaImg"
+              class="captcha-img"
+              width="160"
+              height="48"
+              role="img"
+              aria-label="Captcha code"
+            ></canvas>
+            <button
+              type="button"
+              class="btn btn-ghost captcha-refresh"
+              id="captchaRefresh"
+              title="New code"
+              aria-label="New code"
+            >
+              &#x21bb;
+            </button>
+          </div>
+          <input
+            name="captcha"
+            placeholder="Type the code above"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-mint" id="loginBtn">Sign In</button>
+        <p id="loginMsg" class="login-msg"></p>
+      </form>
+    </div>
 
-  <script src="js/vendor/supabase.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/db.js"></script>
-  <script src="js/app.js"></script>
-</body>
+    <script src="js/vendor/supabase.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/core/helpers.js"></script>
+    <script src="js/pages/login.js"></script>
+    <script src="js/app.js"></script>
+  </body>
 </html>

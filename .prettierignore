@@ -1,0 +1,4 @@
+admin/js/vendor/
+admin/js/config.js
+supabase/
+*.md

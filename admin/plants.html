@@ -1,101 +1,143 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Plant Vault — JollyRx Admin</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body data-page="plants">
-
-  <aside class="sidebar">
-    <div class="logo">JOLLY<span>RX</span></div>
-    <div class="tag">Admin · Internal Vault</div>
-    <a href="index.html">Dashboard</a>
-    <a href="plants.html" class="active">Plant Vault</a>
-    <div class="nav-group">Buyer portal</div>
-    <a href="requests.html">Buyer Requests <span class="nav-badge" id="navAction" hidden></span></a>
-    <a href="buyers.html">Buyers <span class="nav-badge" id="navBuyers" hidden></span></a>
-    <a href="messages.html">Messages <span class="nav-badge" id="navMsgs" hidden></span></a>
-    <div class="nav-group">Inquiries</div>
-    <a href="rfqs.html">RFQ Inquiries <span class="nav-badge" id="navNew"></span></a>
-    <a href="#" id="logout">Logout</a>
-    <div class="side-foot"><span class="live-dot" id="liveDot"></span> Live updates<div id="whoami"></div></div>
-  </aside>
-
-  <main class="main">
-    <h1 class="page-title">Plant Vault</h1>
-    <p class="page-sub">Confidential plant records mapped to public Node IDs. Real identities stay hidden until revealed, and every reveal is logged.</p>
-
-    <div class="panel">
-      <h2>Add Plant</h2>
-      <form id="plantForm">
-        <div class="form-grid">
-          <div class="section private">Confidential (never shown publicly)</div>
-          <div><label>Real Plant Name</label><input name="name" required maxlength="160"></div>
-          <div><label>Factory Address</label><input name="address" required maxlength="300"></div>
-          <div><label>License No.</label><input name="license" required maxlength="80"></div>
-
-          <div class="section public">Public (shown on storefront)</div>
-          <div><label>Masked Node ID</label><input name="node" placeholder="NODE-XX-00" pattern="[Nn][Oo][Dd][Ee]-[A-Za-z]{2}-[0-9]{2}" title="Format: NODE-XX-00" required></div>
-          <div><label>Molecule</label><input name="molecule" required maxlength="120"></div>
-          <div>
-            <label>Dosage Form</label>
-            <select name="form">
-              <option>Tablets</option>
-              <option>Capsules</option>
-              <option>Injectables</option>
-              <option>Syrups</option>
-            </select>
-          </div>
-          <div>
-            <label>Certification</label>
-            <select name="cert">
-              <option>WHO-GMP</option>
-              <option>Schedule M</option>
-            </select>
-          </div>
-          <div><label>MOQ (units)</label><input name="moq" type="number" min="1" required></div>
-        </div>
-        <div class="form-actions">
-          <button type="submit" class="btn btn-mint">Save Plant</button>
-          <button type="reset" class="btn btn-primary">Clear</button>
-        </div>
-      </form>
-    </div>
-
-    <div class="panel">
-      <div class="panel-head">
-        <h2>All Plants</h2>
-        <input class="search" id="plantSearch" type="search" placeholder="Search node, molecule…">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plant Vault — JollyRx Admin</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="plants">
+    <aside class="sidebar">
+      <div class="logo">JOLLY<span>RX</span></div>
+      <div class="tag">Admin · Internal Vault</div>
+      <a href="index.html">Dashboard</a>
+      <a href="plants.html" class="active">Plant Vault</a>
+      <div class="nav-group">Buyer portal</div>
+      <a href="requests.html"
+        >Buyer Requests <span class="nav-badge" id="navAction" hidden></span
+      ></a>
+      <a href="buyers.html">Buyers <span class="nav-badge" id="navBuyers" hidden></span></a>
+      <a href="messages.html">Messages <span class="nav-badge" id="navMsgs" hidden></span></a>
+      <div class="nav-group">Inquiries</div>
+      <a href="rfqs.html">RFQ Inquiries <span class="nav-badge" id="navNew"></span></a>
+      <a href="#" id="logout">Logout</a>
+      <div class="side-foot">
+        <span class="live-dot" id="liveDot"></span> Live updates
+        <div id="whoami"></div>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Node ID</th><th>Real Plant Name</th><th>Address</th><th>License No.</th>
-            <th>Molecule</th><th>Dosage Form</th><th>Certification</th><th>MOQ</th><th>RFQs</th><th></th>
-          </tr>
-        </thead>
-        <tbody id="plantRows"></tbody>
-      </table>
-    </div>
+    </aside>
 
-    <div class="panel">
-      <h2>Reveal Access Log</h2>
-      <p class="panel-sub">Who viewed confidential plant details, and when</p>
-      <table>
-        <thead><tr><th>When</th><th>Node ID</th><th>Viewed by</th><th>From</th></tr></thead>
-        <tbody id="revealRows"></tbody>
-      </table>
-    </div>
-  </main>
+    <main class="main">
+      <h1 class="page-title">Plant Vault</h1>
+      <p class="page-sub">
+        Confidential plant records mapped to public Node IDs. Real identities stay hidden until
+        revealed, and every reveal is logged.
+      </p>
 
-  <div class="toasts" id="toasts"></div>
+      <div class="panel">
+        <h2>Add Plant</h2>
+        <form id="plantForm">
+          <div class="form-grid">
+            <div class="section private">Confidential (never shown publicly)</div>
+            <div><label>Real Plant Name</label><input name="name" required maxlength="160" /></div>
+            <div>
+              <label>Factory Address</label><input name="address" required maxlength="300" />
+            </div>
+            <div><label>License No.</label><input name="license" required maxlength="80" /></div>
 
-  <script src="js/vendor/supabase.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/db.js"></script>
-  <script src="js/commerce.js"></script>
-  <script src="js/app.js"></script>
-</body>
+            <div class="section public">Public (shown on storefront)</div>
+            <div>
+              <label>Masked Node ID</label
+              ><input
+                name="node"
+                placeholder="NODE-XX-00"
+                pattern="[Nn][Oo][Dd][Ee]-[A-Za-z]{2}-[0-9]{2}"
+                title="Format: NODE-XX-00"
+                required
+              />
+            </div>
+            <div><label>Molecule</label><input name="molecule" required maxlength="120" /></div>
+            <div>
+              <label>Dosage Form</label>
+              <select name="form">
+                <option>Tablets</option>
+                <option>Capsules</option>
+                <option>Injectables</option>
+                <option>Syrups</option>
+              </select>
+            </div>
+            <div>
+              <label>Certification</label>
+              <select name="cert">
+                <option>WHO-GMP</option>
+                <option>Schedule M</option>
+              </select>
+            </div>
+            <div><label>MOQ (units)</label><input name="moq" type="number" min="1" required /></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-mint">Save Plant</button>
+            <button type="reset" class="btn btn-primary">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>All Plants</h2>
+          <input
+            class="search"
+            id="plantSearch"
+            type="search"
+            placeholder="Search node, molecule…"
+          />
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Node ID</th>
+              <th>Real Plant Name</th>
+              <th>Address</th>
+              <th>License No.</th>
+              <th>Molecule</th>
+              <th>Dosage Form</th>
+              <th>Certification</th>
+              <th>MOQ</th>
+              <th>RFQs</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="plantRows"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Reveal Access Log</h2>
+        <p class="panel-sub">Who viewed confidential plant details, and when</p>
+        <table>
+          <thead>
+            <tr>
+              <th>When</th>
+              <th>Node ID</th>
+              <th>Viewed by</th>
+              <th>From</th>
+            </tr>
+          </thead>
+          <tbody id="revealRows"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <div class="toasts" id="toasts"></div>
+
+    <script src="js/vendor/supabase.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/core/helpers.js"></script>
+    <script src="js/core/shell.js"></script>
+    <script src="js/commerce/shared.js"></script>
+    <script src="js/commerce/dashboard.js"></script>
+    <script src="js/pages/plants.js"></script>
+    <script src="js/app.js"></script>
+  </body>
 </html>
