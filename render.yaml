@@ -2,7 +2,7 @@ services:
   - type: web
     name: jollyrx
     runtime: static
-    buildCommand: mkdir -p dist && cp -r index.html storefront admin dist/ && rm -rf dist/admin/scripts dist/admin/package.json dist/admin/.env*
+    buildCommand: mkdir -p dist && cp -r index.html admin dist/ && rm -rf dist/admin/scripts dist/admin/package.json dist/admin/.env*
     staticPublishPath: dist
     routes:
       - type: rewrite

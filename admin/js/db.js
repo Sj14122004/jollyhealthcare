@@ -104,8 +104,8 @@ const DB = {
 };
 
 const Auth = {
-  async login(email, password, captchaToken) {
-    const { error } = await sb.auth.signInWithPassword({ email, password, options: { captchaToken } });
+  async login(email, password) {
+    const { error } = await sb.auth.signInWithPassword({ email, password });
     if (error) throw error;
     const { data: ok } = await sb.rpc("is_admin");
     if (!ok) { await sb.auth.signOut(); throw new Error("This account is not an admin."); }

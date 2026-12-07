@@ -54,41 +54,20 @@ async function initShell(onRfqChange) {
 }
 
 /* ===== Login ===== */
-let captchaToken = null;
-let captchaWidget = null;
-
-// Called by the Cloudflare Turnstile script once it loads
-window.onTurnstileLoad = () => {
-  const btn = $("loginBtn");
-  captchaWidget = turnstile.render("#captcha", {
-    sitekey: TURNSTILE_SITE_KEY,
-    theme: "light",
-    callback: token => { captchaToken = token; btn.disabled = false; },
-    "expired-callback": () => { captchaToken = null; btn.disabled = true; },
-    "error-callback": () => { captchaToken = null; btn.disabled = true; }
-  });
-};
-
 function initLogin() {
   const form = $("loginForm");
   const msg = $("loginMsg");
-  const btn = $("loginBtn");
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    if (!captchaToken) return (msg.textContent = "Please confirm you are not a robot.");
     msg.textContent = "";
     Loader.start("Signing in…");
     try {
-      await Auth.login(form.email.value.trim(), form.password.value, captchaToken);
+      await Auth.login(form.email.value.trim(), form.password.value);
       Loader.stop();
       location.href = "index.html";
     } catch (err) {
       Loader.stop();
       msg.textContent = err.message;
-      // Tokens are single-use: get a fresh one
-      captchaToken = null;
-      btn.disabled = true;
-      turnstile.reset(captchaWidget);
     }
   });
 }

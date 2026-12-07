@@ -84,7 +84,6 @@ input:focus, select:focus { outline: none; border-color: var(--mint-500); box-sh
 .login-box .btn { width: 100%; margin-top: 6px; }
 .login-msg { margin-top: 12px; font-size: 14px; color: var(--danger); text-align: center; min-height: 18px; }
 #logout { margin-top: 24px; border-top: 1px solid rgba(255,255,255,.1); border-radius: 0; padding-top: 16px; }
-.captcha { margin: 4px 0 10px; min-height: 65px; }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
 
 /* ===== Full-page loader ===== */
