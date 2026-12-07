@@ -102,8 +102,9 @@ function initLogin() {
     Loader.start("Signing in…");
     try {
       await Auth.login(form.email.value.trim(), form.password.value);
-      Loader.stop();
-      location.href = "index.html";
+      // Keep the loading screen up until the dashboard has loaded
+      Loader.text("Opening dashboard…");
+      location.replace("index.html");
     } catch (err) {
       Loader.stop();
       msg.textContent = err.message;
@@ -597,7 +598,9 @@ async function refreshRfqs() {
 (async () => {
   const page = document.body.dataset.page;
   if (page === "login") return initLogin();
-  if (!(await Auth.guard())) return;
+  // One loading screen for the whole first load, so it doesn't blink between requests
+  Loader.start("Loading…");
+  if (!(await Auth.guard())) return; // keeps the loader up while going to login
   try {
     // Storefront RFQ badge for pages that don't load the storefront RFQs themselves
     const storefrontBadge = async () => updateNavBadge(await DB.rfqs());
@@ -611,4 +614,5 @@ async function refreshRfqs() {
     if (!["dashboard"].includes(page)) CommerceUI.badges();
     setInterval(() => CommerceUI.badges(), 120000);
   } catch (err) { fail(err); }
+  finally { Loader.stop(); }
 })();
